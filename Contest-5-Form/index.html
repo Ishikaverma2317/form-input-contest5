@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .error{
+            color: red;
+        }
+        .success{
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Simple Form</h2>
+
+
+<form id="myForm" onsubmit="submitHandler(event)">
+
+   
+    <label>Email:</label><br>
+    <input id="email" type="text" oninput="emailChange()"><br>
+    <span id="emailMsg"></span><br>
+
+   
+    <label>Password:</label><br>
+    <input id="password" type="password" oninput="passwordChange()"><br>
+    <span id="passMsg"></span><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+
+let emailOK = false;
+let passOK = false;
+
+
+function emailChange(){
+    let email = document.getElementById("email").value;
+    let msg = document.getElementById("emailMsg");
+
+    if(email.length > 3 && email.includes("@") && email.includes(".")){
+        msg.innerHTML = "All good to go";
+        msg.className = "success";
+        emailOK = true;
+    }
+    else{
+        msg.innerHTML = "Invalid email";
+        msg.className = "error";
+        emailOK = false;
+    }
+}
+
+
+function passwordChange(){
+    let p = document.getElementById("password").value;
+    let msg = document.getElementById("passMsg");
+
+    if(p.length > 8){
+        msg.innerHTML = "All good to go";
+        msg.className = "success";
+        passOK = true;
+    }
+    else{
+        msg.innerHTML = "Password must be more than 8 characters";
+        msg.className = "error";
+        passOK = false;
+    }
+}
+
+
+function submitHandler(event){
+    event.preventDefault();
+
+    
+    if(!emailOK || !passOK){
+        alert("Fix the errors first!");
+        return;
+    }
+
+    let c = confirm("Are you sure to sign up?");
+
+    if(c){
+        alert("Successful signup!");
+    } else {
+      
+        document.getElementById("myForm").reset();
+
+        
+        document.getElementById("emailMsg").innerHTML = "";
+        document.getElementById("passMsg").innerHTML = "";
+    }
+}
+
+</script>
+
+</body>
+</html>
